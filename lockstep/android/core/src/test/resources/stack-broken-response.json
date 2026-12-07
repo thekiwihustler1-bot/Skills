@@ -1,0 +1,62 @@
+{
+  "session": {
+    "id": "bb7861bd-c4d9-4b2f-aba9-1c2a14cc8c98",
+    "code": "764283",
+    "name": "Dinner at Maya's",
+    "mode": "social",
+    "autoReleaseMinutes": 360,
+    "emergencyUnlock": true,
+    "game": {
+      "stake": "pays the bill",
+      "brokenBy": "808847ce-c7f5-4537-92ec-956488269438",
+      "brokenAt": 1796677882558,
+      "brokenHow": "emergency_unlock"
+    },
+    "status": "locked",
+    "members": [
+      {
+        "id": "28a2fa80-cf07-4193-a8f6-055aaeb96807",
+        "name": "Maya",
+        "platform": "android",
+        "isHost": true,
+        "status": "locked",
+        "appCount": 5,
+        "lock": "pending",
+        "releasedAt": null,
+        "outAt": null,
+        "blockedOpens": 0,
+        "joinedAt": 1796677882415
+      },
+      {
+        "id": "808847ce-c7f5-4537-92ec-956488269438",
+        "name": "Chris",
+        "platform": "ios",
+        "isHost": false,
+        "status": "out",
+        "appCount": 4,
+        "lock": null,
+        "releasedAt": null,
+        "outAt": 1796677882558,
+        "blockedOpens": 0,
+        "joinedAt": 1796677882494
+      }
+    ],
+    "createdAt": 1796677882415,
+    "lockedAt": 1796677882545,
+    "endedAt": null,
+    "endReason": null,
+    "version": 7,
+    "autoReleaseAt": 1796699482545,
+    "serverTime": 1796677882558
+  },
+  "events": [
+    {
+      "type": "emergency_unlock",
+      "memberId": "808847ce-c7f5-4537-92ec-956488269438"
+    },
+    {
+      "type": "stack_broken",
+      "memberId": "808847ce-c7f5-4537-92ec-956488269438"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+# Generate Lockstep.xcodeproj with XcodeGen (brew install xcodegen), then: xcodegen generate
+#
+# Before it runs on a phone:
+#   1. Set DEVELOPMENT_TEAM below to your Apple team ID.
+#   2. Change com.example.lockstep and group.com.example.lockstep to identifiers you own,
+#      here and in Shared/SharedState.swift.
+#   3. Ask Apple for the Family Controls (Distribution) entitlement for all four bundle IDs.
+#      Development builds on your own phone work without it.
+name: Lockstep
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+
+targets:
+  Lockstep:
+    type: application
+    platform: iOS
+    sources:
+      - path: Lockstep
+      - path: Shared
+    info:
+      path: Lockstep/Info.plist
+      properties:
+        CFBundleDisplayName: Lockstep
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        LockstepServerURL: $(LOCKSTEP_SERVER_URL)
+        # Allows plain http to a server on your own network while developing.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    entitlements:
+      path: Lockstep/Lockstep.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.com.example.lockstep]
+        aps-environment: development
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.lockstep
+        # The simulator reaches your computer at localhost. For a phone, use your computer's address.
+        LOCKSTEP_SERVER_URL: http://localhost:8787
+    dependencies:
+      - target: ShieldConfiguration
+      - target: ShieldAction
+      - target: SafetyReleaseMonitor
+      - sdk: FamilyControls.framework
+      - sdk: ManagedSettings.framework
+      - sdk: DeviceActivity.framework
+
+  # Draws the "Instagram is locked" screen over blocked apps (screen 5 of the design).
+  ShieldConfiguration:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShieldConfiguration
+      - path: Shared/SharedState.swift
+    info:
+      path: ShieldConfiguration/Info.plist
+      properties:
+        CFBundleDisplayName: Lockstep Shield
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.ManagedSettingsUI.shield-configuration-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShieldConfigurationExtension
+    entitlements:
+      path: ShieldConfiguration/ShieldConfiguration.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.com.example.lockstep]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.lockstep.ShieldConfiguration
+    dependencies:
+      - sdk: ManagedSettings.framework
+      - sdk: ManagedSettingsUI.framework
+
+  # Handles the two buttons on that screen.
+  ShieldAction:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShieldAction
+    info:
+      path: ShieldAction/Info.plist
+      properties:
+        CFBundleDisplayName: Lockstep Shield Action
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.ManagedSettings.shield-action-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShieldActionExtension
+    entitlements:
+      path: ShieldAction/ShieldAction.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.com.example.lockstep]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.lockstep.ShieldAction
+    dependencies:
+      - sdk: ManagedSettings.framework
+
+  # Unlocks at the safety release time even if Lockstep isn't running and the phone is offline.
+  SafetyReleaseMonitor:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: SafetyReleaseMonitor
+      - path: Shared/Shields.swift
+    info:
+      path: SafetyReleaseMonitor/Info.plist
+      properties:
+        CFBundleDisplayName: Lockstep Safety Release
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafetyReleaseMonitor
+    entitlements:
+      path: SafetyReleaseMonitor/SafetyReleaseMonitor.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.com.example.lockstep]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.lockstep.SafetyReleaseMonitor
+    dependencies:
+      - sdk: FamilyControls.framework
+      - sdk: ManagedSettings.framework
+      - sdk: DeviceActivity.framework
