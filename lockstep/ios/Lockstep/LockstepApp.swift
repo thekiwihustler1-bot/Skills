@@ -8,6 +8,10 @@ struct LockstepApp: App {
     @StateObject private var model = AppModel()
     @Environment(\.scenePhase) private var scenePhase
 
+    init() {
+        applyNavigationBarAppearance()
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -41,7 +45,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         // No push on this phone (e.g. the simulator). Sessions still work while the app is open.
     }
 
-    /// Show notifications while Lockstep is open too, e.g. "Jordan is ready to end".
+    /// Show notifications while the app is open too, e.g. "Jordan handed back their ticket".
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
         [.banner, .sound]
     }

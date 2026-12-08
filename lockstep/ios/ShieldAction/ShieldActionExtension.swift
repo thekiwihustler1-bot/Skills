@@ -1,8 +1,8 @@
 import ManagedSettings
 import UserNotifications
 
-/// The buttons on the shield. "Close" leaves the blocked app. A shield can't open another
-/// app, so "Open Lockstep" posts a notification that does it when tapped.
+/// The buttons on the shield. "OK" leaves the blocked app. A shield can't open another app,
+/// so "Hand back my ticket" posts a notification that opens the session when tapped.
 final class ShieldActionExtension: ShieldActionDelegate {
     override func handle(action: ShieldAction, for application: ApplicationToken, completionHandler: @escaping (ShieldActionResponse) -> Void) {
         respond(to: action, completionHandler)
@@ -22,8 +22,8 @@ final class ShieldActionExtension: ShieldActionDelegate {
             completionHandler(.close)
         case .secondaryButtonPressed:
             let content = UNMutableNotificationContent()
-            content.title = "Lockstep"
-            content.body = "Tap to open your session."
+            content.title = "Hand back your ticket"
+            content.body = "Tap to open your session and hand it back."
             let request = UNNotificationRequest(identifier: "open-lockstep", content: content, trigger: nil)
             UNUserNotificationCenter.current().add(request) { _ in completionHandler(.close) }
         @unknown default:

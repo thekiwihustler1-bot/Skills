@@ -35,6 +35,8 @@ targets:
         CFBundleDisplayName: Lockstep
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # Ticket numbers and titles. Sofia Sans Extra Condensed, SIL Open Font License (licenses/).
+        UIAppFonts: [SofiaSansExtraCondensed-ExtraBold.ttf, SofiaSansExtraCondensed-Bold.ttf]
         LockstepServerURL: $(LOCKSTEP_SERVER_URL)
         # Allows plain http to a server on your own network while developing.
         NSAppTransportSecurity:
@@ -58,17 +60,19 @@ targets:
       - sdk: ManagedSettings.framework
       - sdk: DeviceActivity.framework
 
-  # Draws the "Instagram is locked" screen over blocked apps (screen 5 of the design).
+  # Draws the "Instagram is checked in" screen over blocked apps (screen 5 of the design).
   ShieldConfiguration:
     type: app-extension
     platform: iOS
     sources:
       - path: ShieldConfiguration
       - path: Shared/SharedState.swift
+      - path: Lockstep/Fonts
     info:
       path: ShieldConfiguration/Info.plist
       properties:
         CFBundleDisplayName: Lockstep Shield
+        UIAppFonts: [SofiaSansExtraCondensed-ExtraBold.ttf]
         NSExtension:
           NSExtensionPointIdentifier: com.apple.ManagedSettingsUI.shield-configuration-service
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShieldConfigurationExtension

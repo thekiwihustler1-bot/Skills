@@ -137,3 +137,23 @@ enum LockPolicy {
         return nowMs + offsetMs < deadline
     }
 }
+
+/// Coat-check numbers: the last three digits of the session code, counting up in the order
+/// people joined. Every phone works them out the same way, so they match across iPhone and Android.
+enum Tickets {
+    static func number(code: String, joinIndex: Int) -> String {
+        let base = Int(code.suffix(3)) ?? 0
+        return String(format: "%03d", (base + joinIndex) % 1000)
+    }
+
+    static func numbers(_ session: Session) -> [String: String] {
+        let order = session.members.enumerated().sorted { a, b in
+            a.element.joinedAt != b.element.joinedAt ? a.element.joinedAt < b.element.joinedAt : a.offset < b.offset
+        }
+        var result: [String: String] = [:]
+        for (i, entry) in order.enumerated() {
+            result[entry.element.id] = number(code: session.code, joinIndex: i)
+        }
+        return result
+    }
+}

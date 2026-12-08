@@ -15,6 +15,12 @@ enum SharedState {
         set { defaults.set(newValue, forKey: "sessionName") }
     }
 
+    /// This phone's ticket number, for the shield's ticket: "041".
+    static var ticketNumber: String? {
+        get { defaults.string(forKey: "ticketNumber") }
+        set { defaults.set(newValue, forKey: "ticketNumber") }
+    }
+
     /// The other people still in the session.
     static var others: [String] {
         get { defaults.stringArray(forKey: "others") ?? [] }
@@ -38,15 +44,14 @@ enum SharedState {
         return count
     }
 
-    /// "You're in Date night with Jordan and Sam."
-    static func whoLine() -> String {
-        guard let name = sessionName else { return "You're in a Lockstep session." }
+    /// "It comes back when you and Jordan both hand back your tickets."
+    static func handBackLine() -> String {
         let others = others
         switch others.count {
-        case 0: return "You're in \(name)."
-        case 1: return "You're in \(name) with \(others[0])."
-        case 2, 3: return "You're in \(name) with \(others.dropLast().joined(separator: ", ")) and \(others.last!)."
-        default: return "You're in \(name) with \(others[0]), \(others[1]) and \(others.count - 2) others."
+        case 0: return "It comes back when everyone hands back their ticket."
+        case 1: return "It comes back when you and \(others[0]) both hand back your tickets."
+        case 2, 3: return "It comes back when you, \(others.dropLast().joined(separator: ", ")) and \(others.last!) all hand back your tickets."
+        default: return "It comes back when all \(others.count + 1) of you hand back your tickets."
         }
     }
 }

@@ -10,55 +10,71 @@ struct SetupView: View {
     @State private var picking = false
     @State private var notifications = false
     let session: Session
+    let me: Member
+
+    private var ready: Bool { lock.authorized && lock.chosenCount > 0 }
 
     var body: some View {
         Screen {
-            Text(session.name.uppercased()).label()
-            Text("Set up the lock").font(.lsTitle)
-            Text("iPhone locks apps through Screen Time. You only do this once.").font(.lsBody)
+            ScreenTitle(session.name)
+            VStack(alignment: .leading, spacing: 10) {
+                Text("This is your ticket.").font(.callout).foregroundStyle(Palette.muted)
+                Ticket(
+                    number: Tickets.numbers(session)[me.id] ?? "000",
+                    name: "\(me.name) (you)",
+                    detail: "iPhone",
+                    label: ready ? "Ready" : "Setting up",
+                    stub: .whole,
+                    compact: true,
+                    check: ready
+                )
+            }
+            Headline("Set up this iPhone", "iPhone locks apps through Screen Time. You only do this once.")
 
-            Panel {
-                row("Screen Time access", "So Lockstep can lock apps. Apple keeps your app list private, even from Lockstep.", done: lock.authorized) {
-                    Task { await lock.requestAuthorization() }
+            RowGroup {
+                ListRow(title: "Screen Time access", detail: "So the lock can work. Apple keeps your app list private, even from us.") {
+                    if lock.authorized {
+                        Allowed()
+                    } else {
+                        Button("Turn on") { Task { await lock.requestAuthorization() } }.buttonStyle(TonalButtonStyle())
+                    }
                 }
-                row("Notifications", "So you hear when the session locks or someone's ready to end.", done: notifications) {
-                    Task { notifications = await requestNotifications() }
+                RowDivider()
+                ListRow(title: "Notifications", detail: "Hear when someone hands back their ticket") {
+                    if notifications {
+                        Allowed()
+                    } else {
+                        Button("Turn on") { Task { notifications = await requestNotifications() } }.buttonStyle(TonalButtonStyle())
+                    }
                 }
             }
 
-            Text("What to lock").font(.lsHeading)
-            Panel {
-                Text("Choose the Social category to lock all social media, or pick apps one by one. Messages and calls keep working.").small()
-                Button(lock.chosenCount == 0 ? "Choose apps" : "\(lock.chosenCount) chosen · change") { picking = true }
-                    .buttonStyle(SecondaryButtonStyle())
-                    .disabled(!lock.authorized)
+            Text("What to lock")
+                .font(.title3.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
+            RowGroup {
+                ListRow(
+                    title: lock.chosenCount == 0 ? "Choose apps" : "\(lock.chosenCount) chosen",
+                    detail: "Pick the Social category to lock all social media, or choose apps one by one."
+                ) {
+                    Button(lock.chosenCount == 0 ? "Choose" : "Change") { picking = true }
+                        .buttonStyle(TonalButtonStyle())
+                        .disabled(!lock.authorized)
+                        .opacity(lock.authorized ? 1 : 0.45)
+                }
             }
+            Text("Calls, messages, maps and camera keep working.").font(.footnote).foregroundStyle(Palette.muted)
         } footer: {
-            Button("I'm ready") { busy.run { await model.confirmApps() } }
+            Button(busy.active ? "Checking in…" : "Check in") { busy.run { await model.confirmApps() } }
                 .buttonStyle(PrimaryButtonStyle())
-                .disabled(!lock.authorized || lock.chosenCount == 0 || busy.active)
-            Button("Leave session") { busy.run { await model.leave() } }
-                .foregroundStyle(Palette.muted)
+                .disabled(!ready || busy.active)
+            Caption(ready ? "All set. Your lock will hold." : lock.authorized ? "Choose what to lock to check in." : "Turn on Screen Time access to check in.")
+            QuietButton("Leave session", color: Palette.muted) { busy.run { await model.leave() } }
         }
         .familyActivityPicker(isPresented: $picking, selection: $lock.selection)
         .task {
             let settings = await UNUserNotificationCenter.current().notificationSettings()
             notifications = settings.authorizationStatus == .authorized
-        }
-    }
-
-    private func row(_ title: String, _ detail: String, done: Bool, fix: @escaping () -> Void) -> some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.lsBody)
-                Text(detail).small()
-            }
-            Spacer(minLength: 12)
-            if done {
-                Chip(text: "Done", tone: .good)
-            } else {
-                Button(action: fix) { Chip(text: "Turn on", tone: .action) }
-            }
         }
     }
 }

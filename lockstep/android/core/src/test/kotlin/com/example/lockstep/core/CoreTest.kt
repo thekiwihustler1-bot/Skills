@@ -139,3 +139,24 @@ class LockstepApiTest {
         assertEquals("Bearer t0k", server.takeRequest().getHeader("Authorization"))
     }
 }
+
+class TicketsTest {
+    @Test
+    fun `numbers count up from the code's last three digits`() {
+        assertEquals("041", Tickets.number("520041", 0))
+        assertEquals("042", Tickets.number("520041", 1))
+        assertEquals("000", Tickets.number("482999", 1), "wraps past 999")
+        assertEquals("485", Tickets.number("000482", 3))
+    }
+
+    @Test
+    fun `everyone gets a number in the order they joined`() {
+        val session = LockstepJson.decodeFromString<SessionResponse>(
+            javaClass.getResource("/stack-broken-response.json")!!.readText(),
+        ).session
+        val numbers = Tickets.numbers(session)
+        assertEquals(session.members.size, numbers.values.toSet().size, "no two people share a number")
+        val first = session.members.minBy { it.joinedAt }
+        assertEquals(Tickets.number(session.code, 0), numbers[first.id])
+    }
+}

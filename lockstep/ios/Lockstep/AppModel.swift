@@ -55,6 +55,7 @@ final class AppModel: ObservableObject {
         if let auth {
             SharedState.sessionName = s.name
             SharedState.others = s.members.filter { $0.id != auth.memberId && $0.status != .out }.map(\.name)
+            SharedState.ticketNumber = Tickets.numbers(s)[auth.memberId]
         }
         syncLock()
     }
@@ -222,6 +223,7 @@ final class AppModel: ObservableObject {
         UserDefaults.standard.removeObject(forKey: "session")
         SharedState.sessionName = nil
         SharedState.others = []
+        SharedState.ticketNumber = nil
         lock.unlock()
     }
 }

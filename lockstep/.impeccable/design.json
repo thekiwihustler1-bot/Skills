@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T22:44:34+00:00",
+  "title": "Design System: Lockstep",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Warm Charcoal",
+        "canonical": "#1B1715",
+        "oklch": "oklch(20.9% 0.008 48)",
+        "tonalRamp": [
+          "#0D0B0A",
+          "#272423",
+          "#45413F",
+          "#65605E",
+          "#86817F",
+          "#A8A4A2",
+          "#CCC8C6",
+          "#F1EEEC"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Coat-Room Brown",
+        "canonical": "#26201D",
+        "oklch": "oklch(24.9% 0.011 48)",
+        "tonalRamp": [
+          "#0D0A09",
+          "#282422",
+          "#46413E",
+          "#66605C",
+          "#88817D",
+          "#AAA3A1",
+          "#CDC8C5",
+          "#F2EDEB"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Raised Brown",
+        "canonical": "#312925",
+        "oklch": "oklch(28.8% 0.014 48)",
+        "tonalRamp": [
+          "#0E0A08",
+          "#292421",
+          "#47403D",
+          "#685F5B",
+          "#89807C",
+          "#ABA39F",
+          "#CFC7C4",
+          "#F3EDEA"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Seam",
+        "canonical": "#3A302B",
+        "oklch": "oklch(31.8% 0.017 48)",
+        "tonalRamp": [
+          "#0F0A08",
+          "#2A2320",
+          "#48403C",
+          "#695F5A",
+          "#8B807A",
+          "#ADA39E",
+          "#D0C7C3",
+          "#F4EDE9"
+        ]
+      },
+      "outline": {
+        "role": "neutral",
+        "displayName": "Worn Edge",
+        "canonical": "#6B5B50",
+        "oklch": "oklch(48.4% 0.027 57)",
+        "tonalRamp": [
+          "#100A06",
+          "#2C231C",
+          "#4B3F37",
+          "#6D5E54",
+          "#8F7F74",
+          "#B0A298",
+          "#D3C6BE",
+          "#F7ECE5"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#F4EADB",
+        "oklch": "oklch(94.1% 0.023 78)",
+        "tonalRamp": [
+          "#0E0B06",
+          "#29241D",
+          "#474137",
+          "#686054",
+          "#898175",
+          "#ABA499",
+          "#CFC8BE",
+          "#F3EEE6"
+        ]
+      },
+      "muted-cream": {
+        "role": "neutral",
+        "displayName": "Muted Cream",
+        "canonical": "#BBAA95",
+        "oklch": "oklch(74.7% 0.035 73)",
+        "tonalRamp": [
+          "#100A03",
+          "#2C2318",
+          "#4B4031",
+          "#6D5F4D",
+          "#8F806D",
+          "#B0A392",
+          "#D3C7B9",
+          "#F7EDE1"
+        ]
+      },
+      "ticket-coral": {
+        "role": "primary",
+        "displayName": "Ticket Coral",
+        "canonical": "#EE5A43",
+        "oklch": "oklch(65.9% 0.187 31)",
+        "tonalRamp": [
+          "#2A0000",
+          "#530000",
+          "#800600",
+          "#AF2614",
+          "#D74F3A",
+          "#F57D68",
+          "#FFA995",
+          "#FFD5C4"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1A110E",
+        "oklch": "oklch(18.8% 0.016 39)",
+        "tonalRamp": [
+          "#0F0A08",
+          "#2A2321",
+          "#49403D",
+          "#695E5B",
+          "#8B7F7C",
+          "#ADA29F",
+          "#D0C7C4",
+          "#F4ECEA"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#341A14",
+        "oklch": "oklch(25.2% 0.043 34)",
+        "tonalRamp": [
+          "#140705",
+          "#32201C",
+          "#533B36",
+          "#765952",
+          "#997A73",
+          "#BA9E97",
+          "#DCC3BD",
+          "#FEE9E4"
+        ]
+      },
+      "brass": {
+        "role": "tertiary",
+        "displayName": "Brass",
+        "canonical": "#D6A548",
+        "oklch": "oklch(75.0% 0.124 81)",
+        "tonalRamp": [
+          "#190500",
+          "#391E00",
+          "#5D3A00",
+          "#825800",
+          "#A67A1F",
+          "#C59E58",
+          "#E6C48A",
+          "#FFEABB"
+        ]
+      },
+      "cream-tint": {
+        "role": "neutral",
+        "displayName": "Cream Tint",
+        "canonical": "rgba(244, 234, 219, 0.10)"
+      },
+      "ticket-tint": {
+        "role": "primary",
+        "displayName": "Ticket Tint",
+        "canonical": "rgba(238, 90, 67, 0.18)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Screen titles."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "The six-digit join code, spaced 3 + 3."
+      },
+      "ticket-number": {
+        "displayName": "Ticket number",
+        "purpose": "The number on each ticket; 30px on compact tickets."
+      },
+      "stub-label": {
+        "displayName": "Stub label",
+        "purpose": "State on a stub, stamps (15px), recap values (24px)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Status lines; system face."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanations; system face."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Captions and form section headers."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "tear",
+        "value": "900ms cubic-bezier(0.16, 1, 0.3, 1), 300ms delay",
+        "purpose": "The lock moment: every torn stub moves 6 right, 2 down and tilts 2° around its bottom-left corner while the body moves 4 left, all at once. Heavy haptic at about 450ms. Instant with Reduce Motion or animations removed."
+      }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action on a screen: cream with an ink label.",
+      "html": "<button class=\"ds-btn-primary\">Lock everyone's apps</button>",
+      "css": ".ds-btn-primary{background:#F4EADB;color:#1A110E;border:0;border-radius:9999px;height:56px;padding:0 24px;min-width:280px;font:500 16px system-ui,-apple-system,Roboto,sans-serif;cursor:pointer;transition:opacity 150ms}.ds-btn-primary:hover{opacity:.9}.ds-btn-primary:active{opacity:.8}.ds-btn-primary:focus-visible{outline:2px solid #EE5A43;outline-offset:3px}.ds-btn-primary:disabled{background:rgba(244,234,219,.12);color:rgba(244,234,219,.45)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "The alternative action: Raised Brown on iPhone, outlined on Android.",
+      "html": "<button class=\"ds-btn-secondary\">Take my ticket back</button>",
+      "css": ".ds-btn-secondary{background:#312925;color:#F4EADB;border:0;border-radius:9999px;height:56px;padding:0 24px;min-width:280px;font:500 16px system-ui,-apple-system,Roboto,sans-serif;cursor:pointer;transition:opacity 150ms}.ds-btn-secondary:hover{opacity:.85}.ds-btn-secondary:focus-visible{outline:2px solid #EE5A43;outline-offset:3px}"
+    },
+    {
+      "name": "Tonal Button",
+      "kind": "button",
+      "refersTo": "button-tonal",
+      "description": "A small action inside a row, like Turn on.",
+      "html": "<button class=\"ds-btn-tonal\">Turn on</button>",
+      "css": ".ds-btn-tonal{background:rgba(238,90,67,.18);color:#EE5A43;border:0;border-radius:9999px;min-height:36px;padding:0 16px;font:600 14px system-ui,-apple-system,Roboto,sans-serif;cursor:pointer}.ds-btn-tonal:hover{background:rgba(238,90,67,.26)}.ds-btn-tonal:focus-visible{outline:2px solid #EE5A43;outline-offset:2px}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Emergency unlock: coral text that does not compete with the main action.",
+      "html": "<button class=\"ds-btn-quiet\">Emergency unlock</button>",
+      "css": ".ds-btn-quiet{background:none;color:#EE5A43;border:0;height:48px;padding:0 16px;font:600 15px system-ui,-apple-system,Roboto,sans-serif;cursor:pointer}.ds-btn-quiet:hover{text-decoration:underline;text-underline-offset:4px}.ds-btn-quiet:focus-visible{outline:2px solid #EE5A43;outline-offset:2px;border-radius:8px}"
+    },
+    {
+      "name": "Ticket, torn",
+      "kind": "custom",
+      "refersTo": "ticket",
+      "description": "One person while locked: number, name and phone on the body, the torn stub holding their state.",
+      "html": "<div class=\"ds-ticket\" role=\"img\" aria-label=\"Ticket 041, Alex (you), iPhone, Locked\"><div class=\"ds-ticket-body\"><div class=\"ds-ticket-no\"><small>No.</small>041</div><div class=\"ds-ticket-who\"><b>Alex (you)</b><span>iPhone · 4 apps</span></div></div><div class=\"ds-ticket-stub\">Locked</div></div>",
+      "css": ".ds-ticket{display:flex;width:350px;height:88px;font-family:system-ui,-apple-system,Roboto,sans-serif}.ds-ticket-body{flex:0 0 72%;box-sizing:border-box;background:#EE5A43;color:#1A110E;border-radius:4px;display:flex;align-items:center;gap:14px;padding:0 12px 0 16px;transform:translateX(-4px);-webkit-mask:radial-gradient(circle 6px at 100% 0,transparent 98%,#000 100%) top/100% 51% no-repeat,radial-gradient(circle 6px at 100% 100%,transparent 98%,#000 100%) bottom/100% 51% no-repeat;mask:radial-gradient(circle 6px at 100% 0,transparent 98%,#000 100%) top/100% 51% no-repeat,radial-gradient(circle 6px at 100% 100%,transparent 98%,#000 100%) bottom/100% 51% no-repeat;}.ds-ticket-no{font-family:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:44px;line-height:.86;font-variant-numeric:tabular-nums;display:flex;flex-direction:column}.ds-ticket-no small{font-size:13px;font-weight:700}.ds-ticket-who{display:flex;flex-direction:column;gap:1px}.ds-ticket-who b{font-size:17px;font-weight:600}.ds-ticket-who span{font-size:13px;font-weight:500;color:#341A14}.ds-ticket-stub{flex:1;background:#EE5A43;color:#1A110E;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:18px;transform-origin:0 100%;transform:translate(6px,2px) rotate(2deg);transition:transform 900ms cubic-bezier(0.16,1,0.3,1);-webkit-mask:radial-gradient(circle 6px at 0 0,transparent 98%,#000 100%) top/100% 51% no-repeat,radial-gradient(circle 6px at 0 100%,transparent 98%,#000 100%) bottom/100% 51% no-repeat;mask:radial-gradient(circle 6px at 0 0,transparent 98%,#000 100%) top/100% 51% no-repeat,radial-gradient(circle 6px at 0 100%,transparent 98%,#000 100%) bottom/100% 51% no-repeat;}.ds-ticket:hover .ds-ticket-stub{transform:none}"
+    },
+    {
+      "name": "Ticket, handed back",
+      "kind": "custom",
+      "refersTo": "ticket",
+      "description": "Released: the stub is back at the counter, so a dashed outline marks its place.",
+      "html": "<div class=\"ds-ticket-b\"><div class=\"ds-ticket-b-body\"><div class=\"ds-ticket-b-no\"><small>No.</small>042</div><div class=\"ds-ticket-b-who\"><b>Jordan</b><span>Samsung</span></div></div><div class=\"ds-ticket-b-slot\"><span>✓ Handed back</span><small>9:41 PM</small></div></div>",
+      "css": ".ds-ticket-b{display:flex;width:350px;height:88px;font-family:system-ui,-apple-system,Roboto,sans-serif}.ds-ticket-b-body{flex:0 0 72%;box-sizing:border-box;background:#EE5A43;color:#1A110E;border-radius:4px;display:flex;align-items:center;gap:14px;padding:0 12px 0 16px;-webkit-mask:radial-gradient(circle 6px at 100% 0,transparent 98%,#000 100%) top/100% 51% no-repeat,radial-gradient(circle 6px at 100% 100%,transparent 98%,#000 100%) bottom/100% 51% no-repeat;mask:radial-gradient(circle 6px at 100% 0,transparent 98%,#000 100%) top/100% 51% no-repeat,radial-gradient(circle 6px at 100% 100%,transparent 98%,#000 100%) bottom/100% 51% no-repeat;}.ds-ticket-b-no{font-family:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:44px;line-height:.86;font-variant-numeric:tabular-nums;display:flex;flex-direction:column}.ds-ticket-b-no small{font-size:13px;font-weight:700}.ds-ticket-b-who{display:flex;flex-direction:column}.ds-ticket-b-who b{font-size:17px;font-weight:600}.ds-ticket-b-who span{font-size:13px;color:#341A14}.ds-ticket-b-slot{flex:1;border:1.25px dashed rgba(244,234,219,.32);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#F4EADB;font-family:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:18px}.ds-ticket-b-slot small{font:400 12px system-ui,sans-serif;color:#BBAA95;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Stamp",
+      "kind": "chip",
+      "refersTo": "stamp",
+      "description": "Brass stamp on a ticket that needs attention.",
+      "html": "<span class=\"ds-stamp\">Lock off</span>",
+      "css": ".ds-stamp{display:inline-block;background:#D6A548;color:#1A110E;border-radius:3px;padding:2px 8px;font-family:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:15px;letter-spacing:.05em;text-transform:uppercase;transform:rotate(-5deg)}"
+    },
+    {
+      "name": "Row group",
+      "kind": "card",
+      "refersTo": "row-group",
+      "description": "Grouped rows for settings and permissions.",
+      "html": "<div class=\"ds-group\"><div class=\"ds-row\"><div><b>Usage access</b><span>See which app is open</span></div><em>✓ Allowed</em></div><div class=\"ds-row\"><div><b>Battery: Unrestricted</b><span>Samsung's battery saver can switch the lock off</span></div><button>Turn on</button></div></div>",
+      "css": ".ds-group{width:350px;background:#26201D;border-radius:12px;overflow:hidden;font-family:system-ui,-apple-system,Roboto,sans-serif}.ds-row{display:flex;align-items:center;gap:16px;min-height:56px;padding:12px 16px;color:#F4EADB}.ds-row+.ds-row{border-top:1px solid #3A302B}.ds-row div{flex:1;display:flex;flex-direction:column;gap:2px}.ds-row b{font-weight:400;font-size:16px}.ds-row span{font-size:14px;color:#BBAA95}.ds-row em{font-style:normal;color:#EE5A43;font-size:14px;font-weight:600}.ds-row button{background:rgba(238,90,67,.18);color:#EE5A43;border:0;border-radius:9999px;min-height:36px;padding:0 16px;font:600 14px system-ui,sans-serif;cursor:pointer}.ds-row button:hover{background:rgba(238,90,67,.26)}.ds-row button:focus-visible{outline:2px solid #EE5A43;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Coat Check",
+    "overview": "Your phone is checked in like a coat. Every person in a session holds a numbered coral ticket, and the lock is the moment every ticket tears at its perforation at once. Handing your phone's apps back is handing your ticket back: the stub leaves, and a dashed outline marks where it was. The whole system is built so a person glancing down at a dim table, for two seconds, can count stubs and know who is still holding.\n\nThe ground is warm charcoal, never blue-black. The tickets are the only saturated thing on most screens, so the eye goes to people first. Everything that is not a ticket stays quiet and native: system text, platform controls, a cream main button. One condensed typeface, used only for numbers and titles, carries the coat-check voice.\n\nThe world refuses the category defaults of a screen-time app: no padlock hero, no countdown ring, no grey avatar list, no stat-tile dashboard, nothing that feels like parental controls or a productivity tracker.",
+    "keyCharacteristics": [
+      "Numbered coral tickets with a perforation at 72% of the width and half-circle notches.",
+      "A stub per person that tells their state: whole, torn, handed back, off, left.",
+      "One authored motion: the simultaneous tear on lock.",
+      "Warm charcoal ground; cream text and a cream main button; brass only for attention.",
+      "Native navigation and controls on each OS; the condensed face only in display moments."
+    ],
+    "rules": [
+      {
+        "name": "The Ticket Is The Colour Rule",
+        "body": "Coral is ticket stock. Outside tickets it appears only as the tint of a control, never as a card fill, banner or background.",
+        "section": "colors"
+      },
+      {
+        "name": "The Brass Means Trouble Rule",
+        "body": "Brass marks a stamp or warning, never decoration. If nothing needs attention, no brass is on screen.",
+        "section": "colors"
+      },
+      {
+        "name": "The Numbers Get The Ticket Face Rule",
+        "body": "The condensed face is only for ticket numbers, the code, stub labels, stamps, recap values and screen titles. Buttons, rows, fields and body text use the system font.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Numbers Rule",
+        "body": "Every number that can change or sits in a column uses tabular figures, so times and counts do not shift.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Not Plastic Rule",
+        "body": "A ticket is flat stock. No bevels, gloss, gradients, paper grain or drop shadows to fake physicality; the tear is the only thing that makes it feel physical.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** give every person a ticket with their number, and show their state on the stub rather than in a badge.",
+      "**Do** keep the tear the only authored motion, and let it happen to every ticket at once.",
+      "**Do** use cream for the single main action on a screen, with ink text.",
+      "**Do** say \"hand back my ticket\" for releasing and \"checked in\" for locked apps.",
+      "**Do** use the platform's own controls, navigation, dialogs and text styles."
+    ],
+    "donts": [
+      "**Don't** use a padlock as the hero, a countdown ring, or a grey avatar list for people.",
+      "**Don't** put icons in decorative circles or lay results out as stat tiles.",
+      "**Don't** fill cards, banners or backgrounds with coral; coral is ticket stock.",
+      "**Don't** use brass for anything that is not a warning or a stamp.",
+      "**Don't** set buttons, rows or body text in the condensed face.",
+      "**Don't** fake paper with grain, gloss or shadows."
+    ]
+  }
+}

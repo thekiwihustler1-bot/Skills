@@ -2,16 +2,16 @@
 
 Lock your social apps together. Everyone in a session (a date night, a group dinner) joins with a code, the host locks every phone at once, and nobody's apps unlock until everyone is ready to end. It works across iPhone and Android, for 2 to 12 people.
 
-Design: [Lockstep design canvas](https://claude.ai/artifact/P1Vf6Fb3WYghDnZGxgwzU3) (16 screens). Screen names in the code ("screen 5", "Shield") refer to it.
+Design: [Lockstep design canvas](https://claude.ai/artifact/P1Vf6Fb3WYghDnZGxgwzU3) (16 screens). Screen names in the code ("screen 5", "Shield") refer to it. The look is a coat-check ticket: every person holds a numbered ticket, and locking tears every stub off at once. `DESIGN.md` has the colours, type and components; `PRODUCT.md` says who it's for. Ticket numbers and titles use Sofia Sans Extra Condensed (SIL Open Font License, in `licenses/`); everything else uses the system font.
 
 ## What's here
 
 | Folder | What it is | Status |
 | --- | --- | --- |
 | `server/` | The shared session server: sessions, codes, the release rules, live updates. Node 22 + TypeScript. | Built and tested: 26 tests pass. |
-| `android/core/` | Android's server client, data models and lock rules, in plain Kotlin. | Built and tested on the JVM: 10 tests pass. |
-| `android/app/` | The Android app: screens, the lock service and the "app is locked" screen. Jetpack Compose. | Written, **not yet compiled**: the Android SDK couldn't be downloaded where this was built. |
-| `ios/` | The iPhone app and its three Screen Time extensions. SwiftUI, iOS 16+. | Written, **not yet compiled**: needs a Mac with Xcode. |
+| `android/core/` | Android's server client, data models, lock rules and ticket numbers, in plain Kotlin. | Built and tested on the JVM: 12 tests pass. |
+| `android/app/` | The Android app: screens, the lock service and the "app is checked in" screen. Jetpack Compose. | Written, **not yet compiled for Android**: the Android SDK couldn't be downloaded where this was built. The screens type-check against Compose for desktop. |
+| `ios/` | The iPhone app and its three Screen Time extensions. SwiftUI, iOS 16+. | Written, **not yet compiled**: needs a Mac with Xcode. The Swift files pass a syntax check. |
 
 Expect a round of compile fixes the first time you open `android/` in Android Studio and `ios/` in Xcode.
 
@@ -89,7 +89,7 @@ The pieces:
 | Target | Does |
 | --- | --- |
 | `Lockstep` | The app. Asks for Screen Time access, lets the person choose apps (the Social category locks all social media), and puts the shields up and down. |
-| `ShieldConfiguration` | Draws "Instagram is locked" over a blocked app. The only part that sees app names. |
+| `ShieldConfiguration` | Draws "Instagram is checked in" over a blocked app. The only part that sees app names. |
 | `ShieldAction` | The shield's buttons: close the app, or post a notification that opens Lockstep. |
 | `SafetyReleaseMonitor` | Takes the shields down at the safety release time, even if Lockstep isn't running. |
 
@@ -106,5 +106,4 @@ The pieces:
 
 - Sending pushes. The server decides who gets which message (`server/src/push.ts`) but only logs them. It needs an APNs key and a Firebase project, behind the `PushSender` interface. Android also needs Firebase added to get a push token.
 - Storage that survives a server restart (a database or Redis behind `SessionStore`).
-- The design's fonts (Space Grotesk and Inter). Both apps use the system font until the font files are added.
 - App icons, store listings, and real bundle IDs instead of `com.example.lockstep`.
